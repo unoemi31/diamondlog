@@ -148,6 +148,16 @@
     #share-card-modal .border-turf-400\/40 {
       border-color: var(--theme-border) !important;
     }
+
+    /* 勝敗バッジ：テーマカラーに関わらずWINとLOSEを明確に区別 */
+    .badge-win {
+      background-color: var(--theme-accent) !important;
+      color: var(--theme-accent-contrast) !important;
+    }
+    .badge-lose {
+      background-color: #475569 !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body class="antialiased select-none">
@@ -172,8 +182,8 @@
               <span class="text-[9px] font-black tracking-widest uppercase text-turf-400 leading-none">DIAMOND LOG</span>
             </div>
             <div class="flex items-center space-x-1.5 mt-0.5">
-              <h1 id="header-player-name" class="text-sm sm:text-base font-black tracking-tight leading-none truncate">エース</h1>
-              <span id="header-player-number" class="text-[10px] font-extrabold bg-white/15 text-turf-400 px-1.5 py-0.5 rounded shrink-0 whitespace-nowrap">#10</span>
+              <h1 id="header-player-name" class="text-sm sm:text-base font-black tracking-tight leading-none truncate">HARU</h1>
+              <span id="header-player-number" class="text-[10px] font-extrabold bg-white/20 text-white border border-white/25 px-1.5 py-0.5 rounded shrink-0 whitespace-nowrap">#8</span>
             </div>
             <p id="header-team-summary" class="text-[10px] text-slate-300 truncate mt-0.5">NGS / 4年選抜 / 5年選抜</p>
           </div>
@@ -749,7 +759,7 @@
         <div class="flex items-start justify-between border-b border-white/15 pb-3 mb-3.5 gap-2">
           <div class="min-w-0">
             <span id="card-team-label" class="inline-block text-[10px] font-black bg-turf-500/20 text-turf-400 border border-turf-400/30 px-2.5 py-0.5 rounded-full truncate max-w-full">すべてのチーム（合計）</span>
-            <h3 id="card-player-title" class="text-xl font-black mt-1.5 tracking-tight">エース #10</h3>
+            <h3 id="card-player-title" class="text-xl font-black mt-1.5 tracking-tight">HARU #8</h3>
           </div>
           <div class="text-right shrink-0">
             <span class="text-[9px] font-black tracking-widest text-turf-400 block">DIAMOND LOG</span>
@@ -1080,8 +1090,8 @@
       roomId: 'NGS-haru',
       themeId: 'green',
       myTeams: JSON.parse(JSON.stringify(DEFAULT_MY_TEAMS)),
-      playerName: 'エース',
-      playerNumber: '10',
+      playerName: 'HARU',
+      playerNumber: '8',
       games: buildDefaultGames(),
       filterTeam: 'all',
       filterPeriodMode: 'all',
@@ -1463,10 +1473,10 @@
         const isWin = Number(game.myScore) > Number(game.oppScore);
         const isLose = Number(game.myScore) < Number(game.oppScore);
         const resultBadge = isWin
-          ? `<span class="bg-turf-500 text-navy-950 font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">WIN</span>`
+          ? `<span class="badge-win font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">WIN</span>`
           : isLose
-            ? `<span class="bg-rose-500 text-white font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">LOSE</span>`
-            : `<span class="bg-slate-400 text-white font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">DRAW</span>`;
+            ? `<span class="badge-lose font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">LOSE</span>`
+            : `<span class="bg-slate-300 text-slate-800 font-black text-[10px] px-2 py-0.5 rounded-md tracking-wider shrink-0">DRAW</span>`;
 
         const d = new Date(game.date);
         const yearStr = `${d.getFullYear()}年`;
